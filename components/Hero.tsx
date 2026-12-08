@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Linkedin, Mail, Phone, X } from 'lucide-react';
 import { NavSection } from '../types';
+import { publicAssetUrl } from '../services/publicAsset';
 
 const Hero: React.FC = () => {
   const [viewer, setViewer] = useState<'photo' | null>(null);
@@ -49,7 +50,7 @@ const Hero: React.FC = () => {
             <div className="absolute inset-0 border-2 border-dashed border-primary-300 rounded-full"></div>
             <button type="button" onClick={() => setViewer('photo')} aria-label="Agrandir ma photo de profil" className="absolute inset-4 bg-gradient-to-br from-white via-pink-50 to-purple-100 rounded-full overflow-hidden border-4 border-white shadow-2xl shadow-primary-500/20 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
               <img
-                src="/assets/RMprofil.jpeg"
+                src={publicAssetUrl('/assets/RMprofil.jpeg')}
                 alt="Ramatoulaye Diop"
                 className="w-full h-full object-cover"
                 style={{ objectPosition: '50% 25%' }}
@@ -66,7 +67,7 @@ const Hero: React.FC = () => {
       </div>
       {viewer === 'photo' && <div role="dialog" aria-modal="true" aria-label="Photo de profil agrandie" onClick={(event) => { if (event.target === event.currentTarget) setViewer(null); }} className="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center">
         <button type="button" onClick={() => setViewer(null)} aria-label="Fermer la photo agrandie" className="absolute top-4 right-4 p-3 rounded-full bg-white/10 text-white hover:bg-white/20"><X className="w-6 h-6" /></button>
-        <img src="/assets/RMprofil.jpeg" alt="Ramatoulaye Diop" className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+        <img src={publicAssetUrl('/assets/RMprofil.jpeg')} alt="Ramatoulaye Diop" className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl" />
       </div>}
     </section>
   );

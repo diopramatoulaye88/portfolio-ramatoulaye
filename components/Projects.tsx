@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavSection } from '../types';
 import { Image, Megaphone, Video, FileText, X, Filter, ExternalLink } from 'lucide-react';
+import { publicAssetUrl } from '../services/publicAsset';
 
 type CategoryId = 'visuels' | 'digital' | 'audiovisuel';
 type GalleryItem = {
@@ -38,7 +39,7 @@ const galleryItems: GalleryItem[] = [
   { id: 'tss-hp-video', title: 'Vidéo promotionnelle — Matériel informatique TSS', description: 'Présentation vidéo de matériel informatique et des services de TSS.', category: 'audiovisuel', file: 'videoPromoHp.mp4', type: 'video' },
 ];
 
-const assetUrl = (file: string) => `/realisations/${encodeURIComponent(file)}`;
+const assetUrl = (file: string) => publicAssetUrl(`/realisations/${encodeURIComponent(file)}`);
 
 const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
