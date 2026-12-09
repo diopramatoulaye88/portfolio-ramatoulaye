@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import DocumentViewer from './DocumentViewer';
-import { GraduationCap, Award, BookOpen, Scroll, BadgeCheck, Monitor, MousePointer2, Megaphone, Sparkles, Eye } from 'lucide-react';
-import { publicAssetUrl } from '../services/publicAsset';
+import React from 'react';
+import { GraduationCap, Award, BookOpen, Scroll, BadgeCheck, Monitor, MousePointer2, Megaphone, Sparkles } from 'lucide-react';
 
 const diplomas = [
   { id: 0, degree: 'Master 2 en Ingénierie logicielle', school: 'Statut : inscription validée · Mention : cours à venir', year: '2025–2026', document: '/documents/Attestation-Inscription-M2.pdf', action: "Voir l'attestation d'inscription", icon: <GraduationCap className="w-6 h-6 text-white" />, color: 'bg-gradient-to-br from-primary-400 to-primary-600' },
@@ -18,9 +16,7 @@ const certificates = [
 ];
 
 const Certifications: React.FC = () => {
-  const [activeDocument, setActiveDocument] = useState<{ title: string; src: string } | null>(null);
   return (
-  <>
   <section id="formation" className="py-16 bg-white border-t border-slate-100 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-12">
@@ -37,7 +33,6 @@ const Certifications: React.FC = () => {
                 <span className="self-start text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded-full whitespace-nowrap">{item.year}</span>
               </div>
               <p className="text-slate-600 text-sm font-medium mt-2">{item.school}</p>
-              {'document' in item && item.document && <button type="button" onClick={() => setActiveDocument({ title: item.degree, src: publicAssetUrl(item.document!) })} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600 hover:text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"><Eye className="w-4 h-4" />{item.action}</button>}
             </div>
           </article>)}
         </div>
@@ -58,14 +53,11 @@ const Certifications: React.FC = () => {
             <p className="text-slate-500 text-sm font-medium mt-auto pt-2 border-t border-slate-50">{item.organization}</p>
             {'location' in item && <p className="text-slate-500 text-sm mt-1">{item.location}</p>}
             {'status' in item && <p className="text-slate-600 text-sm mt-2">{item.status}</p>}
-            {'document' in item && item.document && <button type="button" onClick={() => setActiveDocument({ title: item.title, src: publicAssetUrl(item.document!) })} className="mt-4 inline-flex items-center gap-2 self-start text-sm font-semibold text-primary-600 hover:text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"><Eye className="w-4 h-4" /> Voir l'attestation</button>}
           </article>)}
         </div>
       </div>
     </div>
   </section>
-  {activeDocument && <DocumentViewer title={activeDocument.title} src={activeDocument.src} onClose={() => setActiveDocument(null)} />}
-  </>
   );
 };
 
