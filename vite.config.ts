@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(() => {
     return {
-      base: '/portfolio-ramatoulaye/',
+      base: process.env.VERCEL ? '/' : '/portfolio-ramatoulaye/',
       server: {
         port: 3000,
         host: '0.0.0.0',
